@@ -68,6 +68,8 @@ Unresolved Issues
 
 For TREC participants, they could save the contents of the stream for their own future use.
 
+Another possible option is to publish the tweet ids (since the collection will be relatively small) so that users can download using the crawler from TREC 2011/2012.
+
 **Reusability:** Even for participants that participated in the TREC evaluation (and have saved the entire stream), it is unclear if they will be able to run follow-up experiments, since each run returns a small number of tweets, and so the judgments are likely to be sparse (i.e., a post hoc run may retrieve many unjudged tweets).
 
 One potential way to mitigate this issue is to allow systems in the email digest condition to return up to *k* (say 100) tweets and NIST will evaluate the pool as deeply as it can given available assessment resources.
