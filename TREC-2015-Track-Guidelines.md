@@ -31,6 +31,8 @@ Each system will record interesting tweets that are identified with respect to e
 
 **Scenario B: Periodic email digest.** A system for this scenario (a type B system) will identify a batch of 10 relevant tweets per day that are putatively delivered to the user. For simplicity, all tweets from 00:00:00 to 23:59:59 are valid candidates for delivery on the next day. Systems must not take more than 30 minutes to compute the set of tweets to deliver, i.e., all computations must be completed by 00:30:00 the next day.
 
+*Open question:* Is the 30 minute limit too restrictive? Shall we just make it unlimited?
+
 For both scenarios, systems will only consider tweets in English.
 
 Evaluation Metrics
@@ -38,7 +40,7 @@ Evaluation Metrics
 
 All tweets returned by systems in both scenarios will be pooled and each tweet will be judged by NIST assessors independently with respect to the user's interest profile. Each tweet will be assessed on a four point scale: spam/junk, not interesting, somewhat interesting, very interesting. These judgments will be interpreted as utility (gain), with spam/junk giving a score of zero, not interesting a score of one, somewhat interesting a score of two, and very interesting a score of three.
 
-Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mixture of English and non-English content, discretion will be left to the assessor.
+Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mixture of English and non-English content, discretion will be left to the assessor. As with previous TREC microblog evaluations, assessors will examine links embedded in Tweets, but will not explore any additional external content beyond those.
 
 Evaluation of scenario A (mobile push notification): the score of each run will be the sum of the temporally-discounted gain of all tweets returned by the system for each interest profile, averaged over all interest profiles. The temporal penalty will be a linear function of the difference between the tweet time and the notification time (i.e., in the ideal case, an interesting tweet is pushed to the user as soon it is posted to Twitter).
 
