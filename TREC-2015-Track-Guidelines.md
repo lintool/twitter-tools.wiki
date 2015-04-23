@@ -17,23 +17,28 @@ Since in both scenarios it is assumed that the content items delivered to the us
 Evaluation Setup
 ----------------
 
-In the real-time filtering task, the content items are tweets. The evaluation will occur over a period of approximately one week in the early summer of 2015 (exact time to be determined). Prior to the evaluation period, participants will be given *n* interest profiles (more details below). During the evaluation period, systems will "listen" to Twitter's live tweet sample stream and identify interesting tweets with respect to the users' interest profiles.
+In the real-time filtering task, the content items are tweets. During the evaluation period, participant's systems will "listen" to Twitter's live tweet sample stream and identify interesting tweets with respect to users' interest profiles (the equivalent of "topics" in other TREC tracks). For convenience, we will refer to this as "tracking" the interest profile. The evaluation time period is as follows:
+
++ Evaluation start: Monday, July 20, 2015, 00:00:00 UTC
++ Evaluation end: Wednesday, July 29, 2015, 23:55:59 UTC
+
+Note that the evaluation time period is in UTC. Track participants are responsible for translating UTC into their local time to align with the evaluation start and end times.
+
+NIST will develop on the order of 250 interest profiles, which the participants will be responsible for tracking. After the evaluation period, based on post hoc analysis, NIST will select a set of approximately 50 topics that will actually be assessed via the standard pooling methodology. This procedure anticipates challenges in topic development, in that NIST assessors will need to, in some sense, "predict the future" (or at least anticipate future "interesting" events that might occur during the evaluation period). It is expected that many of the interest profiles might prove to be unusable for a variety of reasons (e.g., too few relevant documents). To the extent possible, the assessor who created the topic will assess the tweets.
+
+It is anticipated that NIST will release a couple of sample interest profiles at the end of May.
 
 **NOTE:** This means that during the evaluation period, track participants *must* maintain a running system that continuously monitors the tweet sample stream. The track organizers will provide boilerplate code and reference baselines, but it is the responsibility of each individual team to run their systems (and coping with crashes, network glitches, power outages, etc.).
 
-Each system will record interesting tweets that are identified with respect to each interest profile. This information will be stored in a plain text file (format details to be specified later), which will constitute a "run" that is uploaded to NIST servers for assessment after the evaluation period.
+Each system will record interesting tweets that are identified with respect to each interest profile. This information will be stored in a plain text file (format details to be specified later), which will constitute a "run" that is uploaded to NIST servers for assessment *after* the evaluation period. Note that although systems are expected to conform to the constraints imposed by the evaluation scenarios below, there is no enforcement mechanism because the selected tweets are submitted to NIST as a batch after the evaluation period ends.
 
-**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a type A system) is allowed to return a maximum of 10 tweets per day. For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
+**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a "type A" system) is allowed to return a maximum of 10 tweets per day per interest profile. If a system returns more than 10 tweets for a given day (per interest profile), NIST will arbitrarily choose to ignore all but 10 of the tweets for that day (for that interest profile). For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
 
-*Open question:* The 10 tweets per day limit is set to realistically model user fatigue in mobile push notifications. However, this has implications for evaluation reusability in terms of coverage of judgments (more later).
+*Design rationale:* The 10 tweets per day limit is set to realistically model user fatigue in mobile push notifications. However, this has implications for evaluation reusability in terms of coverage of judgments (more later). Note that in this design we are *not* modeling real-world constraints such as "don't send users notifications in the middle of the night". This simplification is intentional.
 
-*Open question:* Do we model a particular time zone so that users are not "bothered" by push notifications in the middle of the night? Concrete proposal is that we assume east coast time in the United States (more precisely, EDT). Alternatively, we could just ignore time constraints.
+**Scenario B: Periodic email digest.** A system for this scenario (a "type B" system) will identify a batch of up to 100 *ranked* interesting tweets per day (per interest profile) that are putatively delivered to the user. For simplicity, all tweets from 00:00:00 to 23:59:59 are valid candidates for a particular day. It is expected that systems will compute the results in a relatively short amount of time after the day ends (e.g., at most a few hours), but this constraint will not be enforced.
 
-**Scenario B: Periodic email digest.** A system for this scenario (a type B system) will identify a batch of 10 relevant tweets per day that are putatively delivered to the user. For simplicity, all tweets from 00:00:00 to 23:59:59 are valid candidates for delivery on the next day. Systems must not take more than 30 minutes to compute the set of tweets to deliver, i.e., all computations must be completed by 00:30:00 the next day.
-
-*Open question:* Is the 30 minute limit too restrictive? Shall we just make it unlimited?
-
-For both scenarios, systems will only consider tweets in English.
+For both scenarios, systems should only consider tweets in English.
 
 Evaluation Metrics
 ------------------
