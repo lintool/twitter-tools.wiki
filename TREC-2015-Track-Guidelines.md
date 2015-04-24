@@ -32,9 +32,9 @@ It is anticipated that NIST will release a couple of sample interest profiles at
 
 Each system will record interesting tweets that are identified with respect to each interest profile. This information will be stored in a plain text file (format details to be specified later), which will constitute a "run" that is uploaded to NIST servers for assessment *after* the evaluation period. Note that although systems are expected to conform to the constraints imposed by the evaluation scenarios below, there is no enforcement mechanism because the selected tweets are submitted to NIST as a batch after the evaluation period ends.
 
-**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a "type A" system) is allowed to return a maximum of 10 tweets per day per interest profile. If a system returns more than 10 tweets for a given day (per interest profile), NIST will arbitrarily choose to ignore all but 10 of the tweets for that day (for that interest profile). For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
+**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a "type A" system) is allowed to return a maximum of 10 tweets per day per interest profile (and may choose to return fewer than ten tweets). If a system returns more than 10 tweets for a given day (per interest profile), NIST will arbitrarily choose to ignore all but 10 of the tweets for that day (for that interest profile). For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
 
-*Design rationale:* The 10 tweets per day limit is set to realistically model user fatigue in mobile push notifications. However, this has implications for evaluation reusability in terms of coverage of judgments (more later). Note that in this design we are *not* modeling real-world constraints such as "don't send users notifications in the middle of the night". This simplification is intentional.
+*Additional commentary:* The 10 tweets per day limit is set to realistically model user fatigue in mobile push notifications. However, this has implications for evaluation reusability in terms of coverage of judgments (more later). Note that in this design we are *not* modeling real-world constraints such as "don't send users notifications in the middle of the night". This simplification is intentional.
 
 **Scenario B: Periodic email digest.** A system for this scenario (a "type B" system) will identify a batch of up to 100 *ranked* interesting tweets per day (per interest profile) that are putatively delivered to the user. For simplicity, all tweets from 00:00:00 to 23:59:59 are valid candidates for a particular day. It is expected that systems will compute the results in a relatively short amount of time after the day ends (e.g., at most a few hours), but this constraint will not be enforced.
 
@@ -43,28 +43,38 @@ For both scenarios, systems should only consider tweets in English.
 Evaluation Metrics
 ------------------
 
-All tweets returned by systems in both scenarios will be pooled and each tweet will be judged by NIST assessors independently with respect to the user's interest profile. Each tweet will be assessed on a four point scale: spam/junk, not interesting, somewhat interesting, very interesting. These judgments will be interpreted as utility (gain), with spam/junk giving a score of zero, not interesting a score of one, somewhat interesting a score of two, and very interesting a score of three.
+All tweets returned by systems in both scenarios will be pooled and each tweet will be judged by NIST assessors independently with respect to the user's interest profile. There will be a single judgment pool for both scenarios. It is expected that scenario A runs will contribute to the pool in their entirety; scenario B runs will contribute to the pool up to a depth determined by NIST after receiving all submissions, based on available resources and other factors. Each tweet will be assessed on a four point scale: spam/junk, not interesting, somewhat interesting, very interesting.
 
-Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mixture of English and non-English content, discretion will be left to the assessor. As with previous TREC microblog evaluations, assessors will examine links embedded in Tweets, but will not explore any additional external content beyond those.
+Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mixture of English and non-English content, discretion will be left to the assessor. As with previous TREC microblog evaluations, assessors will examine links embedded in tweets, but will not explore any additional external content beyond those.
 
-Evaluation of scenario A (mobile push notification): the score of each run will be the sum of the temporally-discounted gain of all tweets returned by the system for each interest profile, averaged over all interest profiles. The temporal penalty will be a linear function of the difference between the tweet time and the notification time (i.e., in the ideal case, an interesting tweet is pushed to the user as soon it is posted to Twitter).
+**Evaluation of scenario B (email digest).** The score of each run will be computed as follows: for each topic, the list of tweets returned per day will be treated as a ranked list and from this NDCG@k will be computed (where *k* will be determined after the evaluation is complete, based in part on the pool depth; but it is expected that *k* will be relatively small). The score of a topic is the average of the NDCK@k scores across all days in the evaluation period. The score of the run is the average over all topics.
 
-Evaluation of scenario B (email digest): the score of each run will be the sum of the gain of all tweets returned by the system for each interest profile, averaged over all interest profiles. The metric does not include a temporal penalty, since in the user model all tweets are delivered at once (in an email). All tweets are treated as a set, so there is no ranked-based discounting either.
+**Evaluation of scenario A (mobile push notification).** The score for a topic for a particular day will be a temporally-discounted precision measure (explained below). The score of the topic will be an average of the daily scores across all days in the evaluation period for which the system produced an output (note that systems may decide not to return a tweet during any day). The score of a run will be the average of the scores across topics.
+
+Precision is normally computed as the number of relevant returned divided by the number of returned. In our case, we additionally assign a temporal penalty to the "credit" that a relevant tweet receives in the numerator. The "credit" that a relevant tweet receives is computed as MAX(0, (100 - delay)/100), where the delay is the time elapsed (in minutes, rounded down) between the tweet creation time and the putative time the tweet is delivered. That is, if the system delivers a relevant tweet within a minute of the tweet being created, the system receives full credit. Credit decays linearly such that after 100 minutes, the system receives no credit even if the tweet were relevant.
+
+One additional detail worth mentioning: The denominator in the precision calculation is the number of returned tweets (on that day), up to the daily maximum allowed of 10. Thus, a strategy worth considering is to return only a few high quality tweets. This is realistic in that the number of interesting tweets might vary on a daily basis (reflecting real-world events), but the number of notifications should be capped by user fatigue effects.
+
+Note that this way of computing precision is different from the normal calculation of precision at a fixed cutoff (say, 10). For precision at 10 (P10), if, for example, a system only returns 5 results, its maximum P10 is only 0.5. In our case, it would be possible to achieve a score of 1.0 (if all 5 returned tweets are relevant and delivered within a minute of the tweet time).
+
+Finally, temporally-discounted precision will be computed with respect to only "very interesting" tweets and both "very interesting" and "somewhat interesting" tweets (two separate measures).
+
 
 Specification of Interest Profiles
 ----------------------------------
 
-This is currently the aspect of the evaluation that is least well specified. We have several ideas on how interest profiles might be operationalized:
+Interest profiles will be a combination of a narrative and a few (<10) sample Tweets from past collections that would be relevant to that narrative. A given profile will focus on only a single topic in the traditional sense (i.e., a real user profile would probably consist of a set of these profiles). The narratives will reflect a generic interest on the part of the putative user, and relevant tweets might be specific instances thereof. For example, we might have an interest profile about IR, representing an interest in tweets about information retrieval, or a Downton Abbey profile, representing interest in tweets about the TV show.
 
-**Idea 1:** A narrative (i.e., a paragraph of prose).
+*Additional commentary:* A few other proposed ideas that were ultimately rejected include:
 
-**Idea 2:** A set of queries from previous TREC Microblog tracks. One can treat this as a "query log" and take advantage of previous test collections for training.
++ A set of queries from previous TREC Microblog tracks. One can treat this as a "query log" and take advantage of previous test collections for training.
 
-**Idea 3:** A set of Twitter accounts representing content that the user is interested in. The downside here is a dependence on the Twitter interest graph, which is difficult to crawl due to limitations of the Twitter API. For this evaluation, we would like to place the emphasis on the textual content of the content stream (as opposed to graph features).
++ A set of Twitter accounts representing content that the user is interested in. The downside here is a dependence on the Twitter interest graph, which is difficult to crawl due to limitations of the Twitter API. For this evaluation, we would like to place the emphasis on the textual content of the content stream (as opposed to graph features).
 
-**Idea 4:** A set of tweets that exemplifies the types of content the user is interested in.
+Run Submission
+--------------
 
-**Idea 5:** A combination of the above.
+Each time is allowed to submit up to X runs for scenario A and Y runs for scenario B.
 
 Unresolved Issues
 -----------------
@@ -75,6 +85,4 @@ For TREC participants, they could save the contents of the stream for their own 
 
 Another possible option is to publish the tweet ids (since the collection will be relatively small) so that users can download using the crawler from TREC 2011/2012.
 
-**Reusability:** Even for participants that participated in the TREC evaluation (and have saved the entire stream), it is unclear if they will be able to run follow-up experiments, since each run returns a small number of tweets, and so the judgments are likely to be sparse (i.e., a post hoc run may retrieve many unjudged tweets).
-
-One potential way to mitigate this issue is to allow systems in the email digest condition to return up to *k* (say 100) tweets and NIST will evaluate the pool as deeply as it can given available assessment resources.
+**Reusability:** It is unclear if the nature of the interest profiles will be conducive to creating judgments pools that are sufficiently well-populated to fairly evaluate future systems that did not participate in the original evaluation.
