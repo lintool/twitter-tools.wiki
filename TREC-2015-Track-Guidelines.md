@@ -74,7 +74,7 @@ Interest profiles will be a combination of a narrative and a few (<10) sample Tw
 Run Submission
 --------------
 
-Each time is allowed to submit up to X runs for scenario A and Y runs for scenario B.
+Each team is allowed to submit up to X runs for scenario A and Y runs for scenario B.
 
 Unresolved Issues
 -----------------
