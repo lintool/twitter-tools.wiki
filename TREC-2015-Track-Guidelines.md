@@ -76,7 +76,17 @@ Interest profiles will be a combination of a narrative and a few (<10) sample Tw
 Run Submission
 --------------
 
-Each team is allowed to submit up to X runs for scenario A and Y runs for scenario B.
+Each team will be allowed to submit up to 3 runs for scenario A and 3 runs for scenario B.
+
+Systems for either scenario A or scenario B should be categorized into three different types based on the amount of human involvement:
+
++ **Automatic Runs**: In this condition, system development must conclude *prior* to downloading the interest profiles. The system must operate without human input before and during the evaluation period. Note that it is acceptable for a system to perform processing on interest profiles (for example, query expansion) *before* the evaluation period, but such processing cannot involve human input.
+
++ **Manual Preparation**: In this condition, the system must operate without human input during the evaluation period, but human involvement is acceptable *before* the evaluation period (i.e., after downloading the interest profile). Examples of manual preparation might be the following: after downloading the interest profiles, a human examines them to enrich the original profile with custom keywords, or performs relevance judgments on a related collection to train a classifier. However, once the evaluation period begins, no further human involvement is permissible.
+
++ **Manual Intervention**: In this condition, there are no limitations on human involvement before or during the evaluation period. Crowd-sourcing judgments, human-in-the-loop search, etc. are all acceptable.
+
+When submitting a run, you will be asked to designate its type. All types of systems are welcomed; in particular, manual preparation and manual intervention runs will help us understand human performance in this task and enrich the judgment pool.
 
 Unresolved Issues
 -----------------
