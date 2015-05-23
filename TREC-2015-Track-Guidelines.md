@@ -24,6 +24,8 @@ In the real-time filtering task, the content items are tweets. During the evalua
 
 Note that the evaluation time period is in UTC. Track participants are responsible for translating UTC into their local time to align with the evaluation start and end times.
 
+The final submissions are due (via NIST's upload site) on Thursday, July 30, 2015. This effectively means that you have until when the organizers start work on the morning of July 31 (~7am, US east coast time) to start processing the results. No extensions will be granted!
+
 NIST will develop on the order of 250 interest profiles, which the participants will be responsible for tracking. After the evaluation period, based on post hoc analysis, NIST will select a set of approximately 50 topics that will actually be assessed via the standard pooling methodology. This procedure anticipates challenges in topic development, in that NIST assessors will need to, in some sense, "predict the future" (or at least anticipate future "interesting" events that might occur during the evaluation period). It is expected that many of the interest profiles might prove to be unusable for a variety of reasons (e.g., too few relevant documents). To the extent possible, the assessor who created the topic will assess the tweets.
 
 It is anticipated that NIST will release a couple of sample interest profiles at the end of May.
