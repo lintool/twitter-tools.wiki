@@ -67,9 +67,38 @@ Finally, temporally-discounted precision will be computed with respect to only "
 Specification of Interest Profiles
 ----------------------------------
 
-Interest profiles will be a combination of a narrative and a few (<10) sample Tweets from past collections that would be relevant to that narrative. A given profile will focus on only a single topic in the traditional sense (i.e., a real user profile would probably consist of a set of these profiles). The narratives will reflect a generic interest on the part of the putative user, and relevant tweets might be specific instances thereof. For example, we might have an interest profile about IR, representing an interest in tweets about information retrieval, or a Downton Abbey profile, representing interest in tweets about the TV show.
+Interest profiles to be used in the 2015 track will look like traditional TREC topic statements: three fields with the "title" containing a few keywords, the "description" containing a one-sentence statement of the information need , and the "narrative", a paragraph-length description of the information need.  Systems can use any/all of the fields in their runs.
 
-*Additional commentary:* A few other proposed ideas that were ultimately rejected include:
+*Additional commentary:* Previously, the interest profiles were going to be as follows:
+
+> Interest profiles will be a combination of a narrative and a few (<10) sample Tweets from past collections that 
+> would be relevant to that narrative. A given profile will focus on only a single topic in the traditional sense 
+> (i.e., a real user profile would probably consist of a set of these profiles). The narratives will reflect a 
+> generic interest on the part of the putative user, and relevant tweets might be specific instances thereof. For 
+> example, we might have an interest profile about IR, representing an interest in tweets about information 
+> retrieval, or a Downton Abbey profile, representing interest in tweets about the TV show.
+
+However, as Ellen summarized on an email to the track mailing list on May 28, 2015:
+
+> When I started developing sample profiles, I realized that what we had intended to use as a profile was unlikely 
+> to work in that it would be very difficult for systems to be successful.  Past history from the filtering track of 
+> yore showed that the initial performance of filtering systems is quite poor as the system needs to retrieve at 
+> least some irrelevant documents to learn to distinguish between relevant and irrelevant. The Microblog track had 
+> proposed using a short topic statement and a few examples of past relevant Tweets, but there is no possibility of 
+> active learning in the track.  Since the few example Tweets are guaranteed to be an incomplete, highly biased 
+> sample of relevant Tweets, I contend systems would just flounder with no real chance of creating a cogent model of 
+> the relevant space.
+>
+> ...
+> Microblog topics from 2011-2013 are superficially like title-only topics, and the 2014 topics with the description 
+> field are superficially like title-description topics, so could be used as training for some purposes.  But note 
+> the similarity is only syntactic since the underlying information needs being expressed are different in previous 
+> years' topics from this year's.  In previous years, the information need was generally quite narrow, usually 
+> asking about some specific event that had taken place.  In 2015, the needs are to represent long-standing 
+> interests, so the statement of information need will be broader, though individual relevant Tweets will still 
+> likely be about specific instances.  For example, a profile might express an interest in reports of flooding, and > a relevant Tweet would be about the recent Houston storms.
+
+A few other (earlier) proposed ideas that were ultimately rejected include:
 
 + A set of queries from previous TREC Microblog tracks. One can treat this as a "query log" and take advantage of previous test collections for training.
 
