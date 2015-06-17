@@ -2,8 +2,6 @@
 TREC 2015 Microblog Track: Real-Time Filtering Task Guideline
 =============================================================
 
-**DRAFT DRAFT DRAFT DRAFT DRAFT**
-
 The goal of the real-time filtering task in the microblog track is to explore technologies for monitoring a stream of social media posts with respect to a user's interest profile. Note that the conception of an interest profile is different from a typical ad hoc query because there isn't an actual information need. Instead, the goal is for a system to push (i.e., recommend, suggest) *interesting* content to a user.
 
 The notion of "what's interesting" can be better operationalized by considering two concrete task models:
@@ -36,7 +34,7 @@ It is anticipated that the complete interest profiles will be released late June
 
 Each system will record interesting tweets that are identified with respect to each interest profile. This information will be stored in a plain text file (format details to be specified later), which will constitute a "run" that is uploaded to NIST servers for assessment *after* the evaluation period. Note that although systems are expected to conform to the constraints imposed by the evaluation scenarios below, there is no enforcement mechanism because the selected tweets are submitted to NIST as a batch after the evaluation period ends.
 
-**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a "type A" system) is allowed to return a maximum of 10 tweets per day per interest profile (and may choose to return fewer than ten tweets). If a system returns more than 10 tweets for a given day (per interest profile), NIST will arbitrarily choose to ignore all but 10 of the tweets for that day (for that interest profile). For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
+**Scenario A: Push notifications on a mobile phone.** A system for this scenario (a "type A" system) is allowed to return a maximum of 10 tweets per day per interest profile (and may choose to return fewer than ten tweets). If a system returns more than 10 tweets for a given day (per interest profile), NIST will ignore all but the first 10 tweets for that day (for that interest profile). For each tweet, the system shall record the tweet id as well as the timestamp of when the push notification was putatively sent. The evaluation metric (more below) will penalize the gap between the tweet time and the notification time.
 
 *Additional commentary:* The 10 tweets per day limit is set to realistically model user fatigue in mobile push notifications. However, this has implications for evaluation reusability in terms of coverage of judgments (more later). Note that in this design we are *not* modeling real-world constraints such as "don't send users notifications in the middle of the night". This simplification is intentional.
 
@@ -90,6 +88,20 @@ ELG will be the primary metric. The secondary metric will be normalized cumulati
 ```
 
 where Z is the maximum possible gain (given the 10 tweet per day limit). The gain of each individual tweet will be computed as above.
+
+**Additional Details and "Corner Cases":** For simplicity, the clustering protocol will be applied to all tweets during the evaluation period, so it is possible that a cluster crosses multiple days. However, if t1 and t2 are in the same cluster, but different days, t2 will still be considered redundant if you've returned t1.
+
+If there are no interesting tweets for that day, the system should be quiet - this accurately models the task. This brings up the related point of scoring when there are no interesting tweets for a day and/or the system returns nothing for a day. We can break it down to two scenarios:
+
+1. there are interesting tweets for that day.
++ system returns zero tweets - gets score of zero
++ system returns 1+ tweets - score as normal
+
+2. there are NO interesting tweets for that day.
++ system returns zero tweets -- gets score of one (perfect)
++ system returns 1+ tweets -- score as normal
+
+This means that an empty run that never returns anything may have a non-zero score, depending on how sparse the profile is. 
 
 Specification of Interest Profiles
 ----------------------------------
