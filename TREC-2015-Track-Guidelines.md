@@ -53,16 +53,28 @@ Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mi
 
 **Evaluation of scenario B (email digest).** The score of each run will be computed as follows: for each topic, the list of tweets returned per day will be treated as a ranked list and from this NDCG@k will be computed (where *k* will be determined after the evaluation is complete, based in part on the pool depth; but it is expected that *k* will be relatively small). The score of a topic is the average of the NDCK@k scores across all days in the evaluation period. The score of the run is the average over all topics.
 
-**Evaluation of scenario A (mobile push notification).** The score for a topic for a particular day will be a temporally-discounted precision measure (explained below). The score of the topic will be an average of the daily scores across all days in the evaluation period for which the system produced an output (note that systems may decide not to return a tweet during any day). The score of a run will be the average of the scores across topics.
+**Evaluation of scenario A (mobile push notification).** The score for a topic for a particular day will be two temporally-discounted gain measures (explained below). The score of the topic will be an average of the daily scores across all days in the evaluation period. The score of a run will be the average of the scores across topics.
 
-Precision is normally computed as the number of relevant returned divided by the number of returned. In our case, we additionally assign a temporal penalty to the "credit" that a relevant tweet receives in the numerator. The "credit" that a relevant tweet receives is computed as MAX(0, (100 - delay)/100), where the delay is the time elapsed (in minutes, rounded down) between the tweet creation time and the putative time the tweet is delivered. That is, if the system delivers a relevant tweet within a minute of the tweet being created, the system receives full credit. Credit decays linearly such that after 100 minutes, the system receives no credit even if the tweet were relevant.
+The first metric is expected latency-discounted gain (ELG) from the temporal summarization track:
 
-One additional detail worth mentioning: The denominator in the precision calculation is the number of returned tweets (on that day), up to the daily maximum allowed of 10. Thus, a strategy worth considering is to return only a few high quality tweets. This is realistic in that the number of interesting tweets might vary on a daily basis (reflecting real-world events), but the number of notifications should be capped by user fatigue effects.
+```
+(1 / # tweets returned) x sum { Gain(tweet) }
+```
 
-Note that this way of computing precision is different from the normal calculation of precision at a fixed cutoff (say, 10). For precision at 10 (P10), if, for example, a system only returns 5 results, its maximum P10 is only 0.5. In our case, it would be possible to achieve a score of 1.0 (if all 5 returned tweets are relevant and delivered within a minute of the tweet time).
+More details:
++ Not interesting, spam/junk tweets receive a gain of 0.
++ Somewhat interesting tweets receive a gain of 0.5.
++ Very interesting tweets receive a gain of 1.0.
++ Only the first tweet from each cluster receives any credit.
++ A latency penalty is applied to all tweets: the latency penalty is computed as MAX(0, (100 - delay)/100), where the delay is the time elapsed (in minutes, rounded down) between the tweet creation time and the putative time the tweet is delivered. That is, if the system delivers a relevant tweet within a minute of the tweet being created, the system receives full credit. Credit decays linearly such that after 100 minutes, the system receives no credit even if the tweet were relevant.
 
-Finally, temporally-discounted precision will be computed with respect to only "very interesting" tweets and both "very interesting" and "somewhat interesting" tweets (two separate measures).
+ELG will be the primary metric. The secondary metric will be normalized cumulative gain (nCG):
 
+```
+(1 / Z) x sum { Gain(tweet) }
+```
+
+where Z is the maximum possible gain (given the 10 tweet per day limit). The gain of each individual tweet will be computed as above.
 
 Specification of Interest Profiles
 ----------------------------------
