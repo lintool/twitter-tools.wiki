@@ -44,12 +44,27 @@ Each system will record interesting tweets that are identified with respect to e
 
 For both scenarios, systems should only consider tweets in English.
 
+**IMPORTANT: Treatment of retweets.*** All retweets that are explicitly identified as such (in the JSON) will be normalized to the underlying tweet (that was retweeted) and evaluated as such. That is, if the system returns a
+retweet, it will be treated as if the system had returned the underlying tweet that was retweeted (including how the temporal delay penalty is computed). This means that additional commentary in the tweet (beyond the underlying retweet) will be ignored.
+
+Note that this treatment of retweets is different from previous years, where retweets were essentially treated as non-relevant by fiat. The rationale for this change is that we would like the retweet signal (i.e., number of retweets) to be available to system participants. If we don't treat retweets this way, then if a system observes a
+highly-retweeted tweet, it would only be a valid result if the original underlying tweet was part of the sample stream, which is unlikely due to the sampling.
+
+This, of course, sweeps under the rug many issues, for example, interesting commentary that might be part of the retweet text, or the interestingness of the act of the retweet itself (e.g., A itself isn't interesting per se, but the fact that B retweeted A is interesting). However, at this stage, this is the best compromise we could come up with.
+
 Evaluation Metrics
 ------------------
 
 All tweets returned by systems in both scenarios will be pooled and each tweet will be judged by NIST assessors independently with respect to the user's interest profile. There will be a single judgment pool for both scenarios. It is expected that scenario A runs will contribute to the pool in their entirety; scenario B runs will contribute to the pool up to a depth determined by NIST after receiving all submissions, based on available resources and other factors. Each tweet will be assessed on a four point scale: spam/junk, not interesting, somewhat interesting, very interesting.
 
 Non-English tweets will be marked as spam/junk by fiat. If a tweet contains a mixture of English and non-English content, discretion will be left to the assessor. As with previous TREC microblog evaluations, assessors will examine links embedded in tweets, but will not explore any additional external content beyond those.
+
+*Redundancy.* After the standard pooling assessment procedure described above, we will run the clustering protocol from the tweet timeline generation (TTG) task from last year. That is, all tweets will be group into semantic clusters that say the same thing. Systems will only get credit for returning one tweet from each cluster.
+
+For more details, consult:
+
++ Wang et al. [Assessor Differences and User Preferences in Tweet Timeline Generation.](http://www.umiacs.umd.edu/~jimmylin/publications/Wang_etal_SIGIR2015.pdf) SIGIR 2015.
++ Lin et al. [Overview of the TREC-2014 Microblog Track.](http://trec.nist.gov/pubs/trec23/papers/overview-microblog.pdf) TREC 2014.
 
 **Evaluation of scenario B (email digest).** The score of each run will be computed as follows: for each topic, the list of tweets returned per day will be treated as a ranked list and from this NDCG@k will be computed (where *k* will be determined after the evaluation is complete, based in part on the pool depth; but it is expected that *k* will be relatively small). The score of a topic is the average of the NDCK@k scores across all days in the evaluation period. The score of the run is the average over all topics.
 
