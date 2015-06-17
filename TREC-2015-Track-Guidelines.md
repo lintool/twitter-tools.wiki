@@ -1,6 +1,6 @@
 
-TREC 2015 Microblog Track: Real-Time Filtering Task Guideline
-=============================================================
+TREC 2015 Microblog Track: Real-Time Filtering Task Guidelines
+==============================================================
 
 The goal of the real-time filtering task in the microblog track is to explore technologies for monitoring a stream of social media posts with respect to a user's interest profile. Note that the conception of an interest profile is different from a typical ad hoc query because there isn't an actual information need. Instead, the goal is for a system to push (i.e., recommend, suggest) *interesting* content to a user.
 
