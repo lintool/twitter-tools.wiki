@@ -93,11 +93,11 @@ where Z is the maximum possible gain (given the 10 tweet per day limit). The gai
 
 If there are no interesting tweets for that day, the system should be quiet - this accurately models the task. This brings up the related point of scoring when there are no interesting tweets for a day and/or the system returns nothing for a day. We can break it down to two scenarios:
 
-1. there are interesting tweets for that day.
+There are interesting tweets for that day.
 + system returns zero tweets - gets score of zero
 + system returns 1+ tweets - score as normal
 
-2. there are NO interesting tweets for that day.
+There are NO interesting tweets for that day.
 + system returns zero tweets -- gets score of one (perfect)
 + system returns 1+ tweets -- score as normal
 
