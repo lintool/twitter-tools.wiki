@@ -30,7 +30,7 @@ It is anticipated that NIST will release a couple of sample interest profiles at
 
 It is anticipated that the complete interest profiles will be released late June.
 
-**NOTE:** This means that during the evaluation period, track participants *must* maintain a running system that continuously monitors the tweet sample stream. The track organizers will provide boilerplate code and reference baselines, but it is the responsibility of each individual team to run their systems (and coping with crashes, network glitches, power outages, etc.). A starting point for boilerplate code for sampling the public Twitter stream can be found [here](https://github.com/lintool/twitter-tools/wiki/Sampling-the-public-Twitter-stream).
+**IMPORTANT NOTE:** This means that during the evaluation period, track participants *must* maintain a running system that continuously monitors the tweet sample stream. The track organizers will provide boilerplate code and reference baselines, but it is the responsibility of each individual team to run their systems (and coping with crashes, network glitches, power outages, etc.). A starting point for boilerplate code for sampling the public Twitter stream can be found [here](https://github.com/lintool/twitter-tools/wiki/Sampling-the-public-Twitter-stream).
 
 Each system will record interesting tweets that are identified with respect to each interest profile. This information will be stored in a plain text file (format details to be specified later), which will constitute a "run" that is uploaded to NIST servers for assessment *after* the evaluation period. Note that although systems are expected to conform to the constraints imposed by the evaluation scenarios below, there is no enforcement mechanism because the selected tweets are submitted to NIST as a batch after the evaluation period ends.
 
@@ -42,7 +42,7 @@ Each system will record interesting tweets that are identified with respect to e
 
 For both scenarios, systems should only consider tweets in English.
 
-**IMPORTANT: Treatment of retweets.*** All retweets that are explicitly identified as such (in the JSON) will be normalized to the underlying tweet (that was retweeted) and evaluated as such. That is, if the system returns a
+**IMPORTANT: Treatment of retweets.** All retweets that are explicitly identified as such (in the JSON) will be normalized to the underlying tweet (that was retweeted) and evaluated as such. That is, if the system returns a
 retweet, it will be treated as if the system had returned the underlying tweet that was retweeted (including how the temporal delay penalty is computed). This means that additional commentary in the tweet (beyond the underlying retweet) will be ignored.
 
 Note that this treatment of retweets is different from previous years, where retweets were essentially treated as non-relevant by fiat. The rationale for this change is that we would like the retweet signal (i.e., number of retweets) to be available to system participants. If we don't treat retweets this way, then if a system observes a
