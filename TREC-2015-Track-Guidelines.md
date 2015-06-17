@@ -98,8 +98,8 @@ There are interesting tweets for that day.
 + system returns 1+ tweets - score as normal
 
 There are NO interesting tweets for that day.
-+ system returns zero tweets -- gets score of one (perfect)
-+ system returns 1+ tweets -- score as normal
++ system returns zero tweets - gets score of one (perfect)
++ system returns 1+ tweets - score as normal
 
 This means that an empty run that never returns anything may have a non-zero score, depending on how sparse the profile is. 
 
