@@ -146,7 +146,7 @@ A few other (earlier) proposed ideas that were ultimately rejected include:
 Run Submission
 --------------
 
-Each team will be allowed to submit up to 3 runs for scenario A and 3 runs for scenario B.
+Each team will be allowed to submit up to three runs for scenario A and three runs for scenario B.
 
 Systems for either scenario A or scenario B should be categorized into three different types based on the amount of human involvement:
 
@@ -157,6 +157,31 @@ Systems for either scenario A or scenario B should be categorized into three dif
 + **Manual Intervention**: In this condition, there are no limitations on human involvement before or during the evaluation period. Crowd-sourcing judgments, human-in-the-loop search, etc. are all acceptable.
 
 When submitting a run, you will be asked to designate its type. All types of systems are welcomed; in particular, manual preparation and manual intervention runs will help us understand human performance in this task and enrich the judgment pool.
+
+Submission Format
+-----------------
+
+**Scenario A** runs should be formatted as a plain text file, where each line has the following fields:
+
+```
+topic_id tweet_id delivery_time runtag
+```
+
+The first three fields are straightforward. The `delivery_time` is the putative time that the push notification was sent in **epoch seconds**, i.e., when the system identified the tweet as interesting. From this field the temporal penalty will be computed. The `runtag` is a unique alphanumeric identifier for your run, usually a combination of your organization name and the name of the algorithm.
+
+You can find a handy human interface to convert epoch seconds to human readable time (and vice versa) [here](http://www.epochconverter.com/). Note that the Twitter Tools package (i.e., this repo) uses epoch time, so you can consult some of the related code [here](https://github.com/lintool/twitter-tools/blob/master/twitter-tools-core/src/main/java/cc/twittertools/corpus/data/Status.java#L150).
+
+Note that if there are more than ten tweets for a day (given by the `delivery_time`), all but the first ten on that day will be ignored.
+
+**Scenario B** runs should be formatted as a plain text file, where each line has the following fields:
+
+```
+YYYYMMDD topic_id Q0 tweet_id rank score runtag
+```
+
+Basically, this is just the standard TREC format prepended with a date in format `YYYYMMDD` indicating the date the result was generated. "Q0" is a verbatim string that is part of legacy TREC format (i.e., keep it as is). The `rank` field is the rank of the result, starting with one; `score` is it's score.
+
+This format allows us to easily manipulate the runs and pass onto existing scoring scripts to compute NDCG, MAP, etc. on a per day basis. Please make sure that rank and score are consistent, i.e., rank 1 has the highest score, rank 2 has the second highest score, etc. Otherwise, scoring ties will be broken arbitrarily.
 
 Unresolved Issues
 -----------------
