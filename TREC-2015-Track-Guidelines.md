@@ -167,7 +167,7 @@ Submission Format
 topic_id tweet_id delivery_time runtag
 ```
 
-The first three fields are straightforward. The `delivery_time` is the putative time that the push notification was sent in **epoch seconds**, i.e., when the system identified the tweet as interesting. From this field the temporal penalty will be computed. The `runtag` is a unique alphanumeric identifier for your run, usually a combination of your organization name and the name of the algorithm.
+The first two fields are straightforward. The `delivery_time` is the putative time that the push notification was sent in **epoch seconds**, i.e., when the system identified the tweet as interesting. From this value the temporal penalty will be computed. The `runtag` is a unique alphanumeric identifier for your run, usually a combination of your organization name and the name of the algorithm.
 
 You can find a handy human interface to convert epoch seconds to human readable time (and vice versa) [here](http://www.epochconverter.com/). Note that the Twitter Tools package (i.e., this repo) uses epoch time, so you can consult some of the related code [here](https://github.com/lintool/twitter-tools/blob/master/twitter-tools-core/src/main/java/cc/twittertools/corpus/data/Status.java#L150).
 
