@@ -18,7 +18,7 @@ Evaluation Setup
 In the real-time filtering task, the content items are tweets. During the evaluation period, participant's systems will "listen" to Twitter's live tweet sample stream and identify interesting tweets with respect to users' interest profiles (the equivalent of "topics" in other TREC tracks). For convenience, we will refer to this as "tracking" the interest profile. The evaluation time period is as follows:
 
 + Evaluation start: Monday, July 20, 2015, 00:00:00 UTC
-+ Evaluation end: Wednesday, July 29, 2015, 23:55:59 UTC
++ Evaluation end: Wednesday, July 29, 2015, 23:59:59 UTC
 
 Note that the evaluation time period is in UTC. Track participants are responsible for translating UTC into their local time to align with the evaluation start and end times.
 
